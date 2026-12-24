@@ -1,0 +1,104 @@
+{"id":"pirate","name":"Plunder Bay","levels":[
+  {"id": "pirate-1", "name": "Walk the Plank", "par": 3, "tip": "Straight ahead, or say hello to the fish.", 
+    "map": [
+      "7....wwwww....8",
+      ".....wwwww.....",
+      "ddddddddddddddd",
+      ".....wwwww.....",
+      "6....wwwww....5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2.5},
+      {"t":"hole","x":13.6,"y":2.5},
+      {"t":"post","x":3.2,"y":1.6,"r":0.26,"skin":"barrel"},
+      {"t":"post","x":11.6,"y":3.4,"r":0.26,"skin":"barrel"},
+      {"t":"coin","x":7.5,"y":2.5}
+    ]
+  },
+  {"id": "pirate-2", "name": "Cannonball Express", "par": 2, "tip": "Roll into the cannon. Regret nothing.", 
+    "map": [
+      "7....8   www7....8",
+      "......wwwwww......",
+      "......wwwwww......",
+      "6....5www   6....5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2},
+      {"t":"hole","x":16.3,"y":2},
+      {"t":"cannon","x":4.6,"y":2,"rot":0,"power":7,"up":5.5},
+      {"t":"post","x":14.4,"y":1,"r":0.26,"skin":"barrel"},
+      {"t":"coin","x":13.3,"y":2}
+    ]
+  },
+  {"id": "pirate-3", "name": "Barrel Carousel", "par": 2, "tip": "The barrels are empty. The pirates are not.", 
+    "map": [
+      "7..........8",
+      "............",
+      "............",
+      "............",
+      "6..........5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2.5},
+      {"t":"hole","x":10.8,"y":2.5},
+      {"t":"orbiter","x":5.8,"y":2.5,"rad":1.5,"n":4,"r":0.28,"period":7,"skin":"barrel"},
+      {"t":"post","x":5.8,"y":2.5,"r":0.3,"skin":"mast"},
+      {"t":"coin","x":5.8,"y":0.5},
+      {"t":"coin","x":9,"y":4.4}
+    ]
+  },
+  {"id": "pirate-4", "name": "Anchors Aweigh", "par": 3, "tip": "Three anchors, no ship. Do not ask.", 
+    "map": [
+      "7...........8",
+      ".............",
+      "6...........5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":12,"y":1.5},
+      {"t":"swinger","x":4,"y":1.5,"rot":90,"len":1.1,"period":2.6,"skin":"anchor"},
+      {"t":"swinger","x":6.4,"y":1.5,"rot":90,"len":1.1,"period":2.2,"phase":0.3,"skin":"anchor"},
+      {"t":"swinger","x":8.8,"y":1.5,"rot":90,"len":1.1,"period":1.9,"phase":0.6,"skin":"anchor"},
+      {"t":"coin","x":7.6,"y":0.5}
+    ]
+  },
+  {"id": "pirate-5", "name": "Release the Kraken", "par": 3, "tip": "It only wants a hug. Eight of them.", 
+    "map": [
+      "7....ww....8",
+      ".....ww.....",
+      "............",
+      "............",
+      ".....ww.....",
+      "6....ww....5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":3},
+      {"t":"hole","x":10.8,"y":3},
+      {"t":"popper","x":4.2,"y":3,"period":2.6,"r":0.27,"skin":"tentacle"},
+      {"t":"popper","x":6,"y":2.6,"period":2.2,"phase":0.5,"r":0.27,"skin":"tentacle"},
+      {"t":"popper","x":7.7,"y":3.4,"period":2.9,"phase":0.2,"r":0.27,"skin":"tentacle"},
+      {"t":"coin","x":9,"y":0.8},
+      {"t":"coin","x":3,"y":5}
+    ]
+  },
+  {"id": "pirate-6", "name": "Treasure Island", "par": 4, "tip": "X marks the spot where everyone else gave up.", 
+    "map": [
+      "7...8      7...8",
+      ".....wwwwww.....",
+      ".....w...w.s..s.",
+      ".....w...w..s...",
+      ".....w...w.s..s.",
+      ".....wwwwww.....",
+      "6...5      6...5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":3.5},
+      {"t":"hole","x":14.4,"y":3.5},
+      {"t":"pipe","x":4.1,"y":1.4,"x2":7.5,"y2":3.5,"rot":0,"speed":3.6,"skin":"barrel"},
+      {"t":"cannon","x":4.1,"y":5.4,"rot":-14,"power":7.2,"up":5},
+      {"t":"cannon","x":9.4,"y":3.5,"rot":0,"power":3.7,"up":4},
+      {"t":"coin","x":7.5,"y":2.5},
+      {"t":"coin","x":12.5,"y":5.8}
+    ]
+  }
+]}

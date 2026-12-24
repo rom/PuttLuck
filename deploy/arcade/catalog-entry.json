@@ -1,0 +1,128 @@
+{
+  "id": "puttluck",
+  "title": "Putt Luck",
+  "tagline": "Crazy mini golf for sensible people",
+  "description": "Forty-eight silly holes in eight worlds: windmills, cannons, krakens, a snapping T. rex and a black hole in one. One to eight golfers, people or computers, eight rule sets, a Wheel of Luck that suspends the laws of nature, 2D and 3D views and a course editor. Six difficulties from Super Easy to Insane.",
+  "genre": "Sports",
+  "categories": [
+    "sports"
+  ],
+  "features": [
+    "single",
+    "local",
+    "versus",
+    "3d",
+    "editor"
+  ],
+  "color": "#1c8f5a",
+  "cover": "puttluck.jpg",
+  "players": "1-8",
+  "tags": [
+    "mini golf",
+    "48 holes",
+    "8 rule sets",
+    "6 difficulties",
+    "gamepad",
+    "touch"
+  ],
+  "command": "puttluck",
+  "args": [
+    "-listen",
+    "{address}",
+    "-port",
+    "{port}",
+    "-data-dir",
+    "{data}",
+    "-trusted-proxies",
+    "127.0.0.1/32,::1/128"
+  ],
+  "healthPath": "/healthz",
+  "nativeGamepad": true,
+  "language": {
+    "storage": "puttluck.settings.v1",
+    "field": "lang"
+  },
+  "highScores": {
+    "paths": [
+      "/api/scores?difficulty=all"
+    ],
+    "list": "entries",
+    "name": "name",
+    "score": "score",
+    "date": "date",
+    "detail": "difficulty",
+    "submitPath": "/api/scores",
+    "submit": {
+      "name": "name",
+      "score": "score",
+      "difficulty": "difficulty"
+    },
+    "difficulties": [
+      "superEasy",
+      "easy",
+      "normal",
+      "hard",
+      "superHard",
+      "insane"
+    ]
+  },
+  "controls": [
+    {
+      "keys": "Mouse / touch",
+      "action": "Pull back like a slingshot and let go"
+    },
+    {
+      "keys": "← →",
+      "action": "Aim (Q E: fine aim)"
+    },
+    {
+      "keys": "↑ ↓",
+      "action": "Power"
+    },
+    {
+      "keys": "Space / Enter",
+      "action": "Putt, confirm, skip"
+    },
+    {
+      "keys": "V / C",
+      "action": "2D or 3D, camera"
+    },
+    {
+      "keys": "U",
+      "action": "Mulligan"
+    },
+    {
+      "keys": "Shift",
+      "action": "Fast forward"
+    },
+    {
+      "keys": "Esc / P",
+      "action": "Pause menu"
+    }
+  ],
+  "keys": {
+    "up": "ArrowUp",
+    "down": "ArrowDown",
+    "left": "ArrowLeft",
+    "right": "ArrowRight",
+    "a": "Space",
+    "b": "Escape",
+    "x": "KeyC",
+    "y": "KeyV",
+    "start": "KeyP",
+    "select": "KeyH"
+  },
+  "source": {
+    "repo": "https://github.com/rom/PuttLuck",
+    "build": "make build",
+    "install": [
+      "bin/puttluck:puttluck"
+    ]
+  },
+  "translations": {
+    "sv": {
+      "tagline": "Galen minigolf för förnuftiga människor",
+      "description": "Fyrtioåtta tokiga hål i åtta världar: väderkvarnar, kanoner, krakar, en nafsande T. rex och ett svart hål i ett. En till åtta golfare, människor eller datorer, åtta regelverk, ett lyckohjul som upphäver naturlagarna, 2D- och 3D-vy och en banbyggare. Sex svårighetsgrader från superlätt till vansinnig."
+    }
+  }
+}

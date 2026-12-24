@@ -1,0 +1,113 @@
+{"id":"haunt","name":"Haunted Hill","levels":[
+  {"id": "haunt-1", "name": "Grave Situation", "par": 2, "tip": "Here lies Bob. He took a ten on this hole.", 
+    "map": [
+      "7..........8",
+      "............",
+      "............",
+      "............",
+      "6..........5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2.5},
+      {"t":"hole","x":10.8,"y":2.5},
+      {"t":"block","x":3.6,"y":1.4,"w":0.3,"h":0.9,"skin":"grave"},
+      {"t":"block","x":3.6,"y":3.6,"w":0.3,"h":0.9,"skin":"grave"},
+      {"t":"block","x":5.6,"y":2.5,"w":0.3,"h":0.9,"skin":"grave"},
+      {"t":"block","x":7.6,"y":1.4,"w":0.3,"h":0.9,"skin":"grave"},
+      {"t":"block","x":7.6,"y":3.6,"w":0.3,"h":0.9,"skin":"grave"},
+      {"t":"coin","x":5.6,"y":0.6},
+      {"t":"coin","x":9,"y":4.4}
+    ]
+  },
+  {"id": "haunt-2", "name": "Ghosts Have Right of Way", "par": 2, "tip": "Boo. That was the tip.", 
+    "map": [
+      "7...........8",
+      ".............",
+      "6...........5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":12,"y":1.5},
+      {"t":"mover","x":4,"y":0.5,"w":0.55,"h":0.55,"dx":0,"dy":2,"period":3.4,"skin":"ghost"},
+      {"t":"mover","x":6.4,"y":2.5,"w":0.55,"h":0.55,"dx":0,"dy":-2,"period":2.8,"skin":"ghost"},
+      {"t":"mover","x":8.8,"y":0.5,"w":0.55,"h":0.55,"dx":0,"dy":2,"period":2.4,"skin":"ghost"},
+      {"t":"coin","x":6.4,"y":0.5}
+    ]
+  },
+  {"id": "haunt-3", "name": "Casa de Creak", "par": 3, "tip": "The door slams four times per turn. It is a very drafty house.", 
+    "map": [
+      "            ",
+      "7....  ....8",
+      "............",
+      "............",
+      "6....  ....5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":3},
+      {"t":"hole","x":10.6,"y":2},
+      {"t":"windmill","x":6,"y":3,"period":5.4,"skin":"house"},
+      {"t":"post","x":9.2,"y":3.2,"r":0.28,"skin":"pumpkin"},
+      {"t":"coin","x":10.8,"y":4.2}
+    ]
+  },
+  {"id": "haunt-4", "name": "Reaper's Rhythm", "par": 3, "tip": "He is only here for the free tea.", 
+    "map": [
+      "7......8     ",
+      "........     ",
+      "6.......     ",
+      "     ........",
+      "     ........",
+      "     6......5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":11.6,"y":4.5},
+      {"t":"swinger","x":4,"y":1.5,"rot":90,"len":1.1,"period":2.4,"skin":"scythe"},
+      {"t":"swinger","x":6.5,"y":3,"rot":0,"len":1,"period":2.8,"phase":0.25,"skin":"scythe"},
+      {"t":"swinger","x":9.4,"y":4.5,"rot":90,"len":1.1,"period":2,"phase":0.5,"skin":"scythe"},
+      {"t":"coin","x":5.6,"y":5.4}
+    ]
+  },
+  {"id": "haunt-5", "name": "Crypt-o-Portal", "par": 3, "tip": "One portal leads to the hole. One to Tuesday.", 
+    "map": [
+      "7...8  7...8",
+      ".....  .....",
+      ".....  .....",
+      "6...5  6...5",
+      "            ",
+      "7...8  7...8",
+      ".....  .....",
+      ".....  .....",
+      "6...5  6...5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2},
+      {"t":"hole","x":10.4,"y":2},
+      {"t":"pipe","x":4,"y":1,"x2":1,"y2":7,"rot":0,"speed":3,"skin":"portal"},
+      {"t":"pipe","x":4,"y":3,"x2":8,"y2":7,"rot":0,"speed":2.4,"skin":"portal"},
+      {"t":"pipe","x":4,"y":7,"x2":8,"y2":1.4,"rot":20,"speed":2.6,"skin":"portal"},
+      {"t":"pipe","x":10.8,"y":6,"x2":8,"y2":2.8,"rot":-15,"speed":2.6,"skin":"portal"},
+      {"t":"coin","x":2.5,"y":6.2},
+      {"t":"coin","x":9.5,"y":7.8}
+    ]
+  },
+  {"id": "haunt-6", "name": "Itsy Bitsy Spinner", "par": 2, "tip": "Eight legs, two spiders, zero sympathy.", 
+    "map": [
+      "  3......4  ",
+      " 3........4 ",
+      "............",
+      "............",
+      "............",
+      " 2........1 ",
+      "  2......1  "
+    ], 
+    "objs": [
+      {"t":"tee","x":0.9,"y":3.5},
+      {"t":"hole","x":11.1,"y":3.5},
+      {"t":"spinner","x":4,"y":3.5,"len":1.3,"arms":4,"period":7,"skin":"spider"},
+      {"t":"spinner","x":7.8,"y":3.5,"len":1.3,"arms":4,"period":-6,"skin":"spider"},
+      {"t":"coin","x":6,"y":1},
+      {"t":"coin","x":6,"y":6}
+    ]
+  }
+]}

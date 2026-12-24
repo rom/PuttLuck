@@ -1,0 +1,116 @@
+{"id":"garden","name":"Grandma's Garden","levels":[
+  {"id": "garden-1", "name": "First Putt, No Pressure", "par": 2, "tip": "Pull back, aim, let go. The gnome has seen worse.", 
+    "map": [
+      "7.........8",
+      "...........",
+      "6.........5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":9.5,"y":1.5},
+      {"t":"post","x":5.5,"y":1.5,"r":0.22,"skin":"gnome"},
+      {"t":"coin","x":5.5,"y":0.5},
+      {"t":"mound","x":7.5,"y":1.5,"r":1.4,"up":0.14}
+    ]
+  },
+  {"id": "garden-2", "name": "Dog-Leg Left", "par": 2, "tip": "The dog is also left. We lost him in 1987.", 
+    "map": [
+      "     7...8",
+      "     .....",
+      "     .....",
+      "7........5",
+      "........  ",
+      "6......5  "
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":4.5},
+      {"t":"hole","x":7.5,"y":1},
+      {"t":"post","x":5,"y":3.9,"r":0.3,"skin":"topiary"},
+      {"t":"coin","x":8.4,"y":1.5},
+      {"t":"mound","x":7.5,"y":2.6,"r":1.3,"up":0.1}
+    ]
+  },
+  {"id": "garden-3", "name": "Grandma's Windmill", "par": 2, "tip": "Classic. Time the sails, not your excuses.", 
+    "map": [
+      "7....  ....8",
+      "............",
+      "............",
+      "6....  ....5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2},
+      {"t":"hole","x":10.5,"y":2},
+      {"t":"windmill","x":6,"y":2,"period":7},
+      {"t":"coin","x":9,"y":0.6}
+    ]
+  },
+  {"id": "garden-4", "name": "Flamingo Slalom", "par": 2, "tip": "They stand on one leg because lifting both makes them fall over.", 
+    "map": [
+      "7...........8",
+      ".............",
+      ".............",
+      "6...........5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2},
+      {"t":"hole","x":12,"y":2},
+      {"t":"post","x":3.6,"y":1.3,"r":0.22,"skin":"flamingo"},
+      {"t":"post","x":4.9,"y":2.7,"r":0.22,"skin":"flamingo"},
+      {"t":"post","x":6.2,"y":1.4,"r":0.22,"skin":"flamingo"},
+      {"t":"post","x":7.5,"y":2.6,"r":0.22,"skin":"flamingo"},
+      {"t":"post","x":8.8,"y":1.5,"r":0.22,"skin":"flamingo"},
+      {"t":"post","x":10.2,"y":2.2,"r":0.22,"skin":"flamingo"},
+      {"t":"coin","x":6.2,"y":3.2},
+      {"t":"coin","x":8.8,"y":0.7}
+    ]
+  },
+  {"id": "garden-5", "name": "Gopher Parade", "par": 3, "tip": "Union rules: one gopher up at any time.", 
+    "map": [
+      "7......      ",
+      ".......      ",
+      ".......     8",
+      ".............",
+      "6............",
+      "      .......",
+      "      6.....5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":11.8,"y":5.5},
+      {"t":"popper","x":3.4,"y":1.3,"period":3.2,"skin":"gopher"},
+      {"t":"popper","x":4.4,"y":2.8,"period":2.6,"phase":0.4,"skin":"gopher"},
+      {"t":"popper","x":7.6,"y":3.6,"period":3,"phase":0.2,"skin":"gopher"},
+      {"t":"popper","x":9.4,"y":4.6,"period":2.8,"phase":0.7,"skin":"gopher"},
+      {"t":"coin","x":6.4,"y":0.5},
+      {"t":"mound","x":9.6,"y":3.2,"r":1.2,"up":0.12}
+    ]
+  },
+  {"id": "garden-6", "name": "The Royal Teapot", "par": 4, "tip": "Pour the ball into the teapot. Milk first, obviously.", 
+    "map": [
+      "7....8    7...8",
+      "......    .....",
+      "6....5    .....",
+      "          .....",
+      "          .....",
+      "   7...........",
+      "   6..........5"
+    ], 
+    "hgt": [
+      "000000    22222",
+      "000000    22222",
+      "000000    22222",
+      "          ^^^^^",
+      "          ^^^^^",
+      "   000000000000",
+      "   000000000000"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":12.4,"y":1.2},
+      {"t":"pipe","x":4.6,"y":1.5,"x2":4.6,"y2":6,"rot":0,"speed":3.4,"skin":"teapot"},
+      {"t":"post","x":12.5,"y":2.7,"r":0.26,"skin":"topiary"},
+      {"t":"coin","x":13.8,"y":2.2},
+      {"t":"coin","x":8.5,"y":5.5}
+    ]
+  }
+]}

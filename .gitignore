@@ -1,0 +1,6 @@
+/bin/
+/data/
+/dist/
+*.test
+*.out
+tools/node_modules

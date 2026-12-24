@@ -1,0 +1,106 @@
+{"id":"dino","name":"Dino Lava Land","levels":[
+  {"id": "dino-1", "name": "Hot Feet", "par": 5, "tip": "The floor is lava. No, really.", 
+    "map": [
+      "7...ll.....8",
+      "....l.......",
+      "............",
+      ".......l....",
+      "6.....ll...5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2.5},
+      {"t":"hole","x":10.8,"y":2.5},
+      {"t":"post","x":5,"y":2.9,"r":0.18,"skin":"fern"},
+      {"t":"post","x":7,"y":2.1,"r":0.18,"skin":"fern"},
+      {"t":"coin","x":9.5,"y":4.3}
+    ]
+  },
+  {"id": "dino-2", "name": "Dentist Appointment", "par": 3, "tip": "Rex opens wide every few seconds. He has never bitten anyone twice.", 
+    "map": [
+      "7....  .....8",
+      ".............",
+      "6....  .....5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":11.6,"y":1.5},
+      {"t":"gate","x":6,"y":1.5,"w":1,"rot":90,"period":3.4,"duty":0.5,"skin":"trex"},
+      {"t":"post","x":9,"y":1.5,"r":0.28,"skin":"egg"},
+      {"t":"coin","x":9,"y":0.5}
+    ]
+  },
+  {"id": "dino-3", "name": "Mount Saint Bogey", "par": 3, "tip": "The hole is on top. The mountain disagrees.", 
+    "map": [
+      "  3.....4  ",
+      " 3.......4 ",
+      "...........",
+      "...........",
+      "...........",
+      " 2.......1 ",
+      "  2.....1  "
+    ], 
+    "objs": [
+      {"t":"tee","x":0.9,"y":3.5},
+      {"t":"hole","x":5.5,"y":3.5},
+      {"t":"mound","x":5.5,"y":3.5,"r":2.6,"up":0.62},
+      {"t":"coin","x":9.8,"y":3.5},
+      {"t":"coin","x":5.5,"y":0.7}
+    ]
+  },
+  {"id": "dino-4", "name": "Raptor Rapids", "par": 5, "tip": "Clever girls. All of them.", 
+    "map": [
+      "7...llllll...8",
+      "....llllll....",
+      "....dddddd....",
+      "....llllll....",
+      "6...llllll...5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2.5},
+      {"t":"hole","x":12.9,"y":2.5},
+      {"t":"mover","x":5.4,"y":2,"w":0.4,"h":0.4,"dx":0,"dy":1,"period":2.4,"skin":"raptor"},
+      {"t":"mover","x":7.8,"y":3,"w":0.4,"h":0.4,"dx":0,"dy":-1,"period":2,"skin":"raptor"},
+      {"t":"coin","x":9.4,"y":2.5}
+    ]
+  },
+  {"id": "dino-5", "name": "Egg Scramble", "par": 2, "tip": "Do not shake the eggs. Too late.", 
+    "map": [
+      "7.........8",
+      "...........",
+      "...........",
+      "...........",
+      "6.........5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2.5},
+      {"t":"hole","x":9.8,"y":4.2},
+      {"t":"bumper","x":3,"y":1.2,"r":0.26,"skin":"egg"},
+      {"t":"bumper","x":3,"y":3.8,"r":0.26,"skin":"egg"},
+      {"t":"bumper","x":4.6,"y":2.5,"r":0.26,"skin":"egg"},
+      {"t":"bumper","x":6.2,"y":1.2,"r":0.26,"skin":"egg"},
+      {"t":"bumper","x":6.2,"y":3.8,"r":0.26,"skin":"egg"},
+      {"t":"bumper","x":7.8,"y":2.5,"r":0.26,"skin":"egg"},
+      {"t":"conveyor","x":8.8,"y":1,"w":1.6,"h":1,"rot":0,"speed":1.4},
+      {"t":"coin","x":9.9,"y":0.9}
+    ]
+  },
+  {"id": "dino-6", "name": "Stomp Stomp Stomp", "par": 4, "tip": "Brontosaurus means thunder lizard. Listen for it.", 
+    "map": [
+      "7.........   ",
+      "..........   ",
+      "6.........   ",
+      "        ..   ",
+      "        ....8",
+      "        .....",
+      "        6...5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":11.6,"y":5.5},
+      {"t":"swinger","x":3.8,"y":1.5,"rot":90,"len":1.1,"period":2.6,"r":0.32,"skin":"foot"},
+      {"t":"swinger","x":6.4,"y":1.5,"rot":90,"len":1.1,"period":2.2,"phase":0.4,"r":0.32,"skin":"foot"},
+      {"t":"swinger","x":9,"y":3.4,"rot":0,"len":0.8,"period":2.4,"phase":0.2,"r":0.3,"skin":"foot"},
+      {"t":"coin","x":9.5,"y":0.6}
+    ]
+  }
+]}

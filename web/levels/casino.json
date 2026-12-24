@@ -1,0 +1,124 @@
+{"id":"casino","name":"Casino Royale-ish","levels":[
+  {"id": "casino-1", "name": "Pinball Wizardry", "par": 3, "tip": "TILT is not a strategy. It is a lifestyle.", 
+    "map": [
+      "  3.....4  ",
+      " 3.......4 ",
+      "...........",
+      "...........",
+      "...........",
+      "...........",
+      "2.........1",
+      " 2.......1 "
+    ], 
+    "objs": [
+      {"t":"tee","x":5.5,"y":7.2,"rot":-90},
+      {"t":"hole","x":5.5,"y":1.2},
+      {"t":"bumper","x":5.5,"y":3},
+      {"t":"bumper","x":3.6,"y":4.2},
+      {"t":"bumper","x":7.4,"y":4.2},
+      {"t":"bumper","x":5.5,"y":5.2},
+      {"t":"bumper","x":2.2,"y":2.6,"r":0.24},
+      {"t":"bumper","x":8.8,"y":2.6,"r":0.24},
+      {"t":"coin","x":1,"y":4},
+      {"t":"coin","x":10,"y":4}
+    ]
+  },
+  {"id": "casino-2", "name": "Rien ne va plus", "par": 2, "tip": "Everything on green. It is mini golf, it is all green.", 
+    "map": [
+      "  3.....4  ",
+      " 3.......4 ",
+      "3.........4",
+      "...........",
+      "...........",
+      "...........",
+      "2.........1",
+      " 2.......1 ",
+      "  2.....1  "
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":4.5},
+      {"t":"hole","x":5.5,"y":4.5},
+      {"t":"orbiter","x":5.5,"y":4.5,"rad":1.35,"n":6,"r":0.17,"period":8,"skin":"chip"},
+      {"t":"spinner","x":5.5,"y":1.4,"len":0.9,"arms":2,"period":3.4,"skin":"roulette"},
+      {"t":"spinner","x":5.5,"y":7.6,"len":0.9,"arms":2,"period":-3.4,"skin":"roulette"},
+      {"t":"coin","x":9.8,"y":4.5}
+    ]
+  },
+  {"id": "casino-3", "name": "Loaded Dice", "par": 3, "tip": "The house always wins. Try being the house.", 
+    "map": [
+      "7............8",
+      "..............",
+      "..............",
+      "6............5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2},
+      {"t":"hole","x":12.9,"y":2},
+      {"t":"mover","x":3.8,"y":0.7,"w":0.8,"h":0.8,"dx":0,"dy":2.6,"period":4,"skin":"dice"},
+      {"t":"mover","x":6.2,"y":3.3,"w":0.8,"h":0.8,"dx":2,"dy":-2.6,"period":5,"skin":"dice"},
+      {"t":"mover","x":10.4,"y":0.7,"w":0.8,"h":0.8,"dx":0,"dy":2.6,"period":3,"skin":"dice"},
+      {"t":"coin","x":7.2,"y":2}
+    ]
+  },
+  {"id": "casino-4", "name": "Three Cherries", "par": 3, "tip": "One slot is always open. It is never the one you picked.", 
+    "map": [
+      "7............8",
+      "..............",
+      "6............5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":12.9,"y":1.5},
+      {"t":"gate","x":4,"y":0.5,"w":1,"rot":90,"period":3,"duty":0.66,"phase":0,"skin":"slot"},
+      {"t":"gate","x":4,"y":1.5,"w":1,"rot":90,"period":3,"duty":0.66,"phase":0.3333333333333333,"skin":"slot"},
+      {"t":"gate","x":4,"y":2.5,"w":1,"rot":90,"period":3,"duty":0.66,"phase":0.6666666666666666,"skin":"slot"},
+      {"t":"gate","x":6.6,"y":0.5,"w":1,"rot":90,"period":2.7,"duty":0.66,"phase":0.2,"skin":"slot"},
+      {"t":"gate","x":6.6,"y":1.5,"w":1,"rot":90,"period":2.7,"duty":0.66,"phase":0.5333333333333333,"skin":"slot"},
+      {"t":"gate","x":6.6,"y":2.5,"w":1,"rot":90,"period":2.7,"duty":0.66,"phase":0.8666666666666667,"skin":"slot"},
+      {"t":"gate","x":9.2,"y":0.5,"w":1,"rot":90,"period":2.4,"duty":0.66,"phase":0.4,"skin":"slot"},
+      {"t":"gate","x":9.2,"y":1.5,"w":1,"rot":90,"period":2.4,"duty":0.66,"phase":0.7333333333333334,"skin":"slot"},
+      {"t":"gate","x":9.2,"y":2.5,"w":1,"rot":90,"period":2.4,"duty":0.66,"phase":1.0666666666666667,"skin":"slot"},
+      {"t":"coin","x":7.9,"y":0.5},
+      {"t":"coin","x":5.3,"y":2.5}
+    ]
+  },
+  {"id": "casino-5", "name": "High Roller", "par": 2, "tip": "Bet big, roll fast, scream in the loop.", 
+    "map": [
+      "7....  ......8",
+      "..............",
+      "6....  ......5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":12.9,"y":1.5},
+      {"t":"boost","x":3.7,"y":1.5,"w":1.2,"h":1,"rot":0,"power":14},
+      {"t":"loop","x":6,"y":1.5,"rot":0},
+      {"t":"bumper","x":9.6,"y":0.8,"r":0.26},
+      {"t":"bumper","x":9.6,"y":2.2,"r":0.26},
+      {"t":"coin","x":11,"y":0.5}
+    ]
+  },
+  {"id": "casino-6", "name": "The Putt Luck Machine", "par": 4, "tip": "Everything at once. Good luck. Putt luck.", 
+    "map": [
+      "7...8    7.....8",
+      ".....    .......",
+      ".....    .......",
+      "6....    .......",
+      "    ............",
+      "    ....    ....",
+      "    6..5    6..5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":14.4,"y":6},
+      {"t":"spinner","x":3.2,"y":2,"len":0.7,"arms":2,"period":4,"skin":"roulette"},
+      {"t":"pipe","x":4.4,"y":0.7,"x2":10,"y2":1,"rot":0,"speed":3,"skin":"portal"},
+      {"t":"orbiter","x":12.5,"y":2.4,"rad":1,"n":3,"r":0.18,"period":5,"skin":"chip"},
+      {"t":"gate","x":8.5,"y":4.5,"w":1,"rot":90,"period":3,"duty":0.5,"skin":"slot"},
+      {"t":"bumper","x":6.5,"y":5.8,"r":0.26},
+      {"t":"swinger","x":13.5,"y":5,"rot":0,"len":1,"period":2.6,"skin":"chip"},
+      {"t":"coin","x":5,"y":6},
+      {"t":"coin","x":15,"y":1}
+    ]
+  }
+]}

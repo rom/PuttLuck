@@ -1,0 +1,9 @@
+/* Colours of the menus. The courses have looks of their own. */
+:root, [data-theme="clubhouse"] { --bg: #0c3b2e; --bg2: #14573f; --card: #fff7e4; --card2: #f3e4c2; --ink: #3a2413; --soft: #7d6448; --line: #d9c08d; --accent: #ffb81f; --on-accent: #3a2413; --good: #1f9d57; --bad: #d9364b; --edge: #6b3f1d; --radius: 18px; --shade: 0 10px 30px rgba(0, 0, 0, .35); }
+[data-theme="candy"] { --bg: #ff8ac6; --bg2: #ffb8dd; --card: #fff; --card2: #ffe6f3; --ink: #5a1f4a; --soft: #a0668c; --line: #ffb9dc; --accent: #ff3d94; --on-accent: #fff; --edge: #c12a72; --radius: 26px; }
+[data-theme="midnight"] { --bg: #0b1030; --bg2: #1a2360; --card: #1b2350; --card2: #27306b; --ink: #eef1ff; --soft: #a3add9; --line: #3b4690; --accent: #7ee0ff; --on-accent: #08122e; --edge: #0a0f2c; --good: #48d38a; --bad: #ff6b81; }
+[data-theme="retro"] { --bg: #0a0014; --bg2: #2a0052; --card: #12002a; --card2: #260050; --ink: #f7e8ff; --soft: #b995e0; --line: #ff2fd0; --accent: #ffe600; --on-accent: #1c0033; --edge: #00e5ff; --good: #39ff88; --bad: #ff3b5c; --radius: 4px; }
+[data-theme="forest"] { --bg: #22331f; --bg2: #3c5a30; --card: #f4f2e4; --card2: #dfe3c4; --ink: #26331c; --soft: #66744f; --line: #bcc69a; --accent: #d9682b; --on-accent: #fff; --edge: #3b4a26; }
+[data-theme="sunset"] { --bg: #4a1942; --bg2: #c8475a; --card: #fff1e3; --card2: #ffd9bd; --ink: #46173a; --soft: #8d5a6c; --line: #f3b192; --accent: #ff7a3d; --on-accent: #fff; --edge: #8b2c46; }
+[data-theme="paper"] { --bg: #d8d4c8; --bg2: #efece2; --card: #fff; --card2: #f3f1ea; --ink: #24221e; --soft: #6f6b60; --line: #cbc6b8; --accent: #2f5fd0; --on-accent: #fff; --edge: #8f8a7b; --radius: 8px; --shade: 0 4px 14px rgba(0, 0, 0, .18); }
+[data-theme="contrast"] { --bg: #000; --bg2: #000; --card: #000; --card2: #1a1a1a; --ink: #fff; --soft: #e6e6e6; --line: #fff; --accent: #ff0; --on-accent: #000; --edge: #fff; --good: #5f5; --bad: #f88; --radius: 6px; --shade: none; }

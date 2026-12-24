@@ -1,0 +1,71 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Images</title><style>html,body{margin:0;background:#234}canvas{display:block}</style>
+<!-- Renders web/img from the 3D models. Driven by tools/images.mjs. -->
+<script type="module">
+import * as T from '../web/vendor/three.bundle.js';
+import { ANIMS, Animator } from '../web/js/characters/anim.js';
+import { CAST, byId } from '../web/js/characters/cast.js';
+import { Golfer } from '../web/js/characters/rig.js';
+import { Level } from '../web/js/core/level.js';
+import { MODELS, model } from '../web/js/render3d/models.js';
+import { buildObject, chip } from '../web/js/render3d/props.js';
+import { skyMaterial } from '../web/js/render3d/scenery.js';
+import { theme, THEMES } from '../web/js/render3d/themes.js';
+
+let r, scene, sun;
+function setup() {
+  r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.shadowMap.enabled = true; r.toneMapping = T.ACESFilmicToneMapping; r.setClearColor(0, 0); document.body.append(r.domElement);
+  scene = new T.Scene(); scene.environment = new T.PMREMGenerator(r).fromScene(new T.RoomEnvironment(), 0.03).texture; scene.environmentIntensity = 0.42;
+  sun = new T.DirectionalLight('#fff2dc', 2.3); sun.position.set(-2.5, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.015; for (const [k, v] of [['left', -3], ['right', 3], ['top', 3], ['bottom', -3]]) sun.shadow.camera[k] = v; const rim = new T.DirectionalLight('#b8d2ff', 1.1); rim.position.set(3, 3, -4); scene.add(sun, rim);
+}
+const out = (c, q = 0.86) => c.toDataURL('image/webp', q);
+const TILT = 0.92; // camera elevation of standing sprites (radians)
+
+/** Renders an object into w x h pixels, ppu pixels per unit, feet at (w/2, h-foot). */
+function shoot(obj, w, h, ppu, foot, elev = TILT) {
+  scene.add(obj); r.setSize(w, h); const c = new T.OrthographicCamera(-w / 2 / ppu, w / 2 / ppu, (h - foot) / ppu, -foot / ppu, 0.1, 60); const d = 20; c.position.set(0, Math.sin(elev) * d, Math.cos(elev) * d); if (elev > 1.56) c.up.set(0, 0, -1); c.lookAt(0, 0, 0); r.render(scene, c); obj.removeFromParent(); return r.domElement;
+}
+const flat = new Level({ map: Array(9).fill('.'.repeat(9)), objs: [{ t: 'tee', x: 1, y: 1 }, { t: 'hole', x: 8, y: 8 }] });
+const obst = (o, th, i = 0, t = 0) => { const b = buildObject({ x: 4.5, y: 4.5, rot: 0, period: 4, phase: 0, duty: 0.5, dx: 0, dy: 0, ...o }, flat, { ...theme(th), id: th }, i); b.update?.(t, 0.01); b.node.position.set(0, 0, 0); return b.node; };
+
+window.sprites = () => {
+  setup(); const PPU = 84, items = [], add = (name, make, W, H, foot = 0.25, elev = TILT) => items.push({ name, make, w: Math.ceil(W * PPU), h: Math.ceil(H * PPU), foot: Math.ceil(foot * PPU), elev });
+  const M = (k, tint, s = 1) => () => { const g = model(k, { tint, scale: s }); return g; };
+  const std = { gnome: [0.8, 1.05], topiary: [0.95, 1.2], flamingo: [0.8, 1.1], gopher: [0.7, 0.85], teapot: [1.5, 1.2], barrel: [0.75, 0.95], tentacle: [0.9, 1.35], cupcake: [0.85, 1.0], grave: [1.0, 0.95], ghost: [0.9, 1.1], pumpkin: [0.85, 0.95], spider: [0.8, 0.95], snowman: [0.95, 1.2], elk: [1.6, 2.4], penguin: [0.7, 0.95], fern: [1.3, 1.25], egg: [0.75, 0.95], raptor: [1.1, 2.3], trexhead: [1.2, 2.0], foot: [1.05, 2.3], ufo: [1.3, 1.1], chest: [1.1, 1.1], rock: [1.7, 1.4], tree: [2.6, 3.1], bush: [1.35, 1.25], palm: [3.1, 3.5], floss: [1.7, 2.3], deadtree: [2.6, 2.9], pine: [2.1, 3.0], igloo: [2.4, 3.0], crater: [2.7, 2.4], rocket: [2.1, 3.7], cottage: [4.9, 4.8], ginger: [3.9, 4.9], mansion: [5.7, 5.7], longneck: [2.5, 5.6] };
+  const foots = { elk: 0.6, raptor: 0.6, teapot: 0.4, fern: 0.55, tree: 0.5, palm: 0.7, rock: 0.6, crater: 1.15, igloo: 1.5, rocket: 0.8, cottage: 1.7, ginger: 1.4, mansion: 1.6, longneck: 2.3, trexhead: 0.65, spider: 0.4, ufo: 0.5, bush: 0.5, pine: 0.85, floss: 0.6 };
+  for (const [k, [w, h]] of Object.entries(std)) add(k, M(k, { rock: '#b8b2a8', floss: '#ff9fd4' }[k]), w, h, foots[k] ?? 0.32);
+  add('elkside', () => { const g = new T.Group(), m = model('elk'); m.rotation.y = Math.PI / 2; g.add(m); return g; }, 1.9, 2.1, 0.4); add('raptorside', () => { const g = new T.Group(), m = model('raptor'); m.rotation.y = Math.PI / 2; g.add(m); return g; }, 1.6, 1.3, 0.35);
+  ['#ff2f55', '#36c94a', '#ffb01f', '#8b4dff'].forEach((c, i) => add(`gummy${i}`, M('gummy', c), 0.8, 1.0, 0.32)); for (let i = 0; i < 4; i++) { add(`lollipop${i}`, () => obst({ t: 'post', skin: 'lollipop', r: 0.2 }, 'candy', i), 0.95, 1.35, 0.3); add(`chip${i}`, () => { const c = chip(0.24, ['#d92642', '#2a63d9', '#1a9a4e', '#22222c'][i]); return c; }, 0.6, 0.55, 0.28); }
+  for (let i = 0; i < 5; i++) add(`bumper${i}`, () => obst({ t: 'bumper', r: 0.3 }, 'casino', i), 0.8, 0.85, 0.32);
+  for (let i = 0; i < 6; i++) { add(`coin${i}`, () => { const g = obst({ t: 'coin' }, 'garden', 0, 0); g.children[0].rotation.y = (i / 6) * Math.PI; g.children[0].position.y = 0.2; return g; }, 0.42, 0.5, 0.12); add(`dice${i}`, () => { const g = new T.Group(), d = model('dice'); d.position.y = 0.33; d.rotation.z = -(i / 6) * Math.PI / 2; g.add(d); return g; }, 1.0, 1.15, 0.45); add(`asteroid${i}`, () => { const g = new T.Group(), a = model('asteroid', { scale: 0.32 }); a.position.y = 0.32; a.rotation.set(i, i * 0.7, 0); g.add(a); return g; }, 0.85, 0.85, 0.35); }
+  add('mast', () => obst({ t: 'post', skin: 'mast', r: 0.25 }, 'pirate', 0), 2.3, 3.0, 0.5); add('beacon', () => obst({ t: 'post', skin: 'beacon', r: 0.22 }, 'space', 0), 0.6, 1.0, 0.28); add('singularity', () => obst({ t: 'post', skin: 'singularity', r: 0.3 }, 'space', 0), 1.9, 1.7, 0.6); add('cone', () => obst({ t: 'post', r: 0.22 }, 'garden', 0), 0.65, 0.85, 0.3); add('block', () => obst({ t: 'block', w: 1, h: 0.5 }, 'garden', 0), 1.2, 1.0, 0.4); add('slot', () => obst({ t: 'gate', skin: 'slot', w: 0.9 }, 'casino', 0, 1), 1.3, 1.1, 0.25); add('portcullis', () => obst({ t: 'gate', w: 1 }, 'garden', 0, 1), 1.6, 1.3, 0.25); add('anchor', () => { const g = new T.Group(), a = model('anchor'); a.position.y = 0.38; g.add(a); return g; }, 0.85, 0.75, 0.15); add('scythe', () => { const g = obst({ t: 'swinger', skin: 'scythe', r: 0.26, len: 1.2 }, 'haunt', 0, 0); g.children[0].visible = false; const w = new T.Group(); w.add(g); return w; }, 1.5, 0.75, 0.15); add('ball', () => { const g = new T.Group(), m = new T.Mesh(new T.SphereGeometry(0.26, 32, 24), new T.MeshStandardMaterial({ color: '#3a3f4c', metalness: 0.85, roughness: 0.3 })); m.position.y = 0.28; g.add(m); return g; }, 0.6, 0.65, 0.2);
+  // seen from straight above, may be turned
+  const up = (k, o, th, W, H, t = 0, fix) => add(`top-${k}`, () => { const g = obst(o, th, 0, t); fix?.(g); return g; }, W, H, H / 2, Math.PI / 2);
+  up('cannon', { t: 'cannon', power: 5, up: 3 }, 'pirate', 1.5, 1.1); up('windmill', { t: 'windmill' }, 'garden', 1.9, 2.1, 0, (g) => { g.children.filter((c) => c.isGroup).forEach((c) => (c.visible = false)); }); up('house', { t: 'windmill', skin: 'house' }, 'haunt', 1.9, 2.1, 0, (g) => { g.children.filter((c) => c.isGroup).forEach((c) => (c.visible = false)); }); up('horn', { t: 'fan', skin: 'horn', len: 0.01, w: 0.01 }, 'frost', 2.4, 1.1); up('fan', { t: 'fan', len: 0.01, w: 0.01 }, 'space', 1.0, 1.0); up('loop', { t: 'loop' }, 'candy', 1.8, 1.3); up('spring', { t: 'spring', r: 0.35 }, 'garden', 0.8, 0.8); up('roulette', { t: 'spinner', skin: 'roulette', len: 0.9, arms: 2 }, 'casino', 2.1, 2.1); up('bar', { t: 'spinner', len: 0.9, arms: 1 }, 'space', 2.0, 0.5);
+  for (const [k, s, th] of [['pipe', '', 'garden'], ['teacup', 'teapot', 'garden'], ['keg', 'barrel', 'pirate']]) up(k, { t: 'pipe', skin: s, x2: 4.5, y2: 4.5 }, th, 1.9, 0.9, 0, (g) => { g.children.forEach((c) => { if (c !== g.children[0]) c.visible = false; }); });
+  // pack in rows
+  items.sort((a, b) => b.h - a.h); const W = 2048; let x = 0, y = 0, row = 0; const map = {}; for (const s of items) { if (x + s.w > W) { x = 0; y += row + 2; row = 0; } s.x = x; s.y = y; x += s.w + 2; row = Math.max(row, s.h); } const H = y + row, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  for (const s of items) { g.drawImage(shoot(s.make(), s.w, s.h, PPU, s.foot, s.elev), s.x, s.y); map[s.name] = [s.x, s.y, s.w, s.h, s.foot]; }
+  return { png: out(c), json: { ppu: PPU, map } };
+};
+
+/** Animation frames of one golfer: 13 columns. */
+window.golfer = (id) => {
+  if (!r) setup(); const g = new Golfer(byId[id], 1), a = new Animator(g), PPU = 92, w = 168, h = 196, foot = 44, cols = 13, F = [];
+  const still = (name, t, args, yaw) => F.push([name, t, args, yaw]);
+  for (let i = 0; i < 4; i++) still('idle', i * 0.83, {}, 0); for (let i = 0; i < 6; i++) still('jump', (i / 6) * 0.72, {}, 0); for (let i = 0; i < 4; i++) still('despair', [0.25, 0.9, 1.6, 1.8][i], {}, 0); for (let i = 0; i < 6; i++) still('walk', (i / 6) * ((Math.PI * 2) / 7.5), {}, Math.PI / 2);
+  for (let k = 0; k < 8; k++) for (const [t, p] of [[-1, 0], [0.08, 0], [0.24, 0], [0.42, 0]]) still(t < 0 ? 'address' : 'putt', max0(t), { power: 0.7, back: p }, (-k * Math.PI) / 4);
+  function max0(t) { return t < 0 ? 0.35 : t; }
+  const rows = Math.ceil(F.length / cols), c = document.createElement('canvas'); c.width = cols * w; c.height = rows * h; const x = c.getContext('2d'); g.blinkAt = 1e9;
+  F.forEach(([n, t, args, yaw], i) => { const p = ANIMS[n](t, a.size, args); for (let k = 0; k < 6; k++) g.pose(p, 0.02); g.group.position.set(...p.root); g.group.rotation.y = yaw; const q = new T.Group(); q.add(g.group); x.drawImage(shoot(q, w, h, PPU, foot), (i % cols) * w, ((i / cols) | 0) * h); });
+  return out(c, 0.84);
+};
+
+/** Portraits: full figure, and a face for lists. */
+window.portrait = (id) => {
+  if (!r) setup(); const g = new Golfer(byId[id], 1.35), a = new Animator(g); g.blinkAt = 1e9;
+  const pose = { birger: ['fist', 0.3], greta: ['wave', 0.9], bogey: ['shrug', 0.8], hookshot: ['bow', 0.12], dolores: ['dance', 0.35], clanks: ['idle', 0.6], moose: ['wave', 0.8], zorp: ['wave', 0.7] }[id], p = ANIMS[pose[0]](pose[1], a.size, {}); for (let k = 0; k < 12; k++) g.pose(p, 0.02);
+  g.group.rotation.y = 0.22; scene.add(g.group); const W = 620, H = 860; r.setSize(W, H); const c = new T.PerspectiveCamera(24, W / H, 0.1, 50), y = a.size.sh * 0.86; c.position.set(0, y + 0.3, id === 'moose' ? 6.0 : 5.3); c.lookAt(0, y, 0); r.render(scene, c); const full = out(r.domElement, 0.88);
+  const q = ANIMS.idle(0.5, a.size); q.face = [0.08, 0.3, 0.4, -0.1, 0.95, 0.25, 0.2, 0, 0]; q.head = [0, 0, 0.04]; for (let k = 0; k < 12; k++) g.pose(q, 0.02); r.setSize(256, 256); const f = new T.PerspectiveCamera(20, 1, 0.1, 50), hy = a.size.head + (id === 'dolores' ? 0.1 : id === 'moose' ? 0.12 : 0.02), d = { birger: 2.3, greta: 1.9, bogey: 2.2, hookshot: 2.2, dolores: 2.5, clanks: 2.1, moose: 3.0, zorp: 2.3 }[id]; f.position.set(0.25, hy + 0.08, d); f.lookAt(0, hy, 0); r.render(scene, f); const face = out(r.domElement, 0.88); g.group.removeFromParent(); return { full, face };
+};
+window.cast = CAST.map((c) => c.id); window.worlds = Object.keys(THEMES); void MODELS; void skyMaterial; document.title = 'ready';
+</script>
