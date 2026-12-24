@@ -31,7 +31,7 @@ body:not(.live) .title { background: linear-gradient(90deg, rgba(0,0,0,.1), tran
 .logo { font-family: "Lilita One", sans-serif; font-size: clamp(4rem, min(13vw, 19vh), 14rem); line-height: .8; color: #fff; transform: rotate(-4deg); text-shadow: 0 .03em 0 #e4572e, 0 .06em 0 #c93f1c, 0 .09em 0 #8f2a10, 0 .16em .12em rgba(0, 0, 0, .5); }
 .logo span { display: block; } .logo .l2 { color: #ffd23f; margin-left: .35em; } .logo i { font-style: normal; font-size: .78em; display: inline-block; transform-origin: 50% 100%; text-shadow: none; }
 html:not(.calm) .logo i { animation: wag 2.6s ease-in-out infinite; } @keyframes wag { 50% { transform: rotate(9deg) translateY(-.05em); } }
-.tagline { color: #fff; font-size: 1.15rem; margin: 1.4rem 0 1rem; text-shadow: 0 2px 6px rgba(0, 0, 0, .7); max-width: 26rem; }
+.tagline { text-shadow: 0 0 .5rem rgba(0, 0, 0, .75), 0 .1rem .2rem rgba(0, 0, 0, .8) !important; color: #fff; font-size: 1.15rem; margin: 1.4rem 0 1rem; text-shadow: 0 2px 6px rgba(0, 0, 0, .7); max-width: 26rem; }
 .menu { display: grid; grid-template-columns: repeat(2, minmax(9.5rem, 1fr)); gap: .75rem; width: min(27rem, 100%); } .menu .big { grid-column: 1 / -1; font: 400 1.9rem "Lilita One", sans-serif; min-height: 4.2rem; }
 .version { color: rgba(255, 255, 255, .75); font-size: .75rem; margin-top: 1.2rem; text-shadow: 0 1px 3px #000; }
 
@@ -107,6 +107,9 @@ input[type=text], select, textarea { width: 100%; padding: .5rem .7rem; border: 
 @media (max-width: 720px) {
   .title { justify-content: flex-end; align-items: center; } .title .logo { margin-bottom: auto; margin-top: 3.2rem; } .tagline { text-align: center; margin: .5rem 0; } .version { margin: .6rem 0 0; } .players { grid-template-columns: 1fr 1fr; gap: .7rem; } .portrait img { height: 9.5rem; } .player { padding: .5rem; } .player .row { flex-wrap: wrap; justify-content: center; } .kind { flex-basis: 100%; }
   .courses { grid-template-columns: 1fr 1fr; gap: .7rem; } .courses.small, .courses.mix { grid-template-columns: 1fr 1fr; } .rules { grid-template-columns: 1fr; } .diffs { grid-template-columns: repeat(3, 1fr); } .page-foot { flex-wrap: wrap; } .summary { flex-basis: 100%; font-size: .85rem; } .page-foot .btn { flex: 1; } .help-grid { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } .help-tabs { display: flex; overflow-x: auto; padding-bottom: .3rem; } .modal-body, .modal-title, .modal-actions { padding-inline: .9rem; } .top10 .when { display: none; } .keyrow { grid-template-columns: 1fr 4.4rem 4.4rem; } .slider { grid-template-columns: 1fr 3.4rem; } .slider span { grid-column: 1 / -1; }
+}
+@media (min-width: 721px) and (max-aspect-ratio: 115/100) {
+  .title { justify-content: flex-end; align-items: center; } .title .logo { margin: 2.5rem 0 auto; } .tagline { text-align: center; }
 }
 @media (max-height: 520px) { .title { justify-content: center; align-items: flex-start; } .title .logo { margin: 0; font-size: 21vh; } .tagline { display: none; } .menu { grid-template-columns: repeat(3, 1fr); width: min(34rem, 62vw); gap: .5rem; margin-top: 1.4rem; } .menu .big { min-height: 3rem; font-size: 1.5rem; } .version { display: none; } .portrait img { height: 8rem; } .btn { min-height: 2.4rem; } }
 .calm *, .calm *::before, .calm *::after { transition: none !important; animation-duration: .01s !important; animation-iteration-count: 1 !important; }

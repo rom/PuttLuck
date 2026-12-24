@@ -1,7 +1,7 @@
 // Faces, scorecards and tables shared by the game and the menus.
 
 import { RULESETS } from './core/rules.js';
-import { t } from './i18n.js';
+import { t, N_ } from './i18n.js';
 import { h } from './ui.js';
 
 export const face = (p, cls = '') => { const el = h('span', { class: `face ${cls}` }, h('img', { src: `img/golfers/${p.character}-face.webp`, alt: '', draggable: 'false' })); if (p.color) el.style.setProperty('--pc', p.color); return el; };
@@ -16,6 +16,7 @@ export function scorecard(R) {
   const wrap = h('div', { class: 'table-wrap', tabindex: '-1' }, h('table', { class: 'scorecard' }, h('thead', {}, head, par), h('tbody', {}, rows))); requestAnimationFrame(() => { const n = wrap.querySelector('.now'); if (n) wrap.scrollLeft = n.offsetLeft - wrap.clientWidth / 2; }); return wrap;
 }
 /** Who leads, in the unit of the rules. */
+const ONE = { stroke: N_('1 stroke'), luck: N_('1 stroke'), teams: N_('1 stroke'), match: N_('1 hole won'), skins: N_('1 skin'), stableford: N_('1 point'), survivor: N_('1 life') };
 export function standings(R) {
-  const u = t(RULESETS[R.rules].unit); return h('ol', { class: 'standings' }, R.standings().map((s) => { const p = R.players[s.i]; const el = h('li', { class: `rank${s.rank}` }, h('b', {}, s.rank), face(p), h('span', {}, p.name, R.rules === 'teams' ? h('small', {}, ` ${t('Team {n}', { n: R.team(s.i) ? 'B' : 'A' })}`) : null), h('em', {}, `${s.value} ${u}`)); return el; }));
+  const u = t(RULESETS[R.rules].unit); return h('ol', { class: 'standings' }, R.standings().map((s) => { const p = R.players[s.i]; const el = h('li', { class: `rank${s.rank}` }, h('b', {}, s.rank), face(p), h('span', {}, p.name, R.rules === 'teams' ? h('small', {}, ` ${t('Team {n}', { n: R.team(s.i) ? 'B' : 'A' })}`) : null), h('em', {}, s.value === 1 && ONE[R.rules] ? t(ONE[R.rules]) : `${s.value} ${u}`)); return el; }));
 }
