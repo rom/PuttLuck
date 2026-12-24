@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Cast viewer</title><style>body{margin:0;background:#889}canvas{display:block}</style>
+<!-- Development tool: serve the repository root and open tools/viewer.html?who=birger&anim=idle&t=1 -->
+<script type="module">
+import * as T from '../web/vendor/three.bundle.js';
+import { CAST, byId } from '../web/js/characters/cast.js';
+import { Golfer } from '../web/js/characters/rig.js';
+import { Animator } from '../web/js/characters/anim.js';
+const q = new URLSearchParams(location.search), who = (q.get('who') || CAST.map((c) => c.id).join()).split(','), anims = (q.get('anim') || 'idle').split(',');
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
+r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; document.body.append(r.domElement);
+const s = new T.Scene(); s.background = new T.Color('#9fd0ee'); s.environment = new T.PMREMGenerator(r).fromScene(new T.RoomEnvironment(), 0.03).texture; s.environmentIntensity = 0.55;
+const sun = new T.DirectionalLight('#fff2dc', 2.6); sun.position.set(2.5, 5, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -5; sun.shadow.camera.right = 5; sun.shadow.normalBias = 0.01; sun.shadow.bias = -0.0005; s.add(sun);
+const rim = new T.DirectionalLight('#a8c8ff', 1.2); rim.position.set(-3, 3, -4); s.add(rim);
+const f = new T.Mesh(new T.CircleGeometry(20, 40).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#6db35a', roughness: 1 })); f.receiveShadow = true; s.add(f);
+const n = Math.max(who.length, anims.length), gap = +(q.get('gap') || 0.95), time = +(q.get('t') || 1.2);
+for (let i = 0; i < n; i++) { const g = new Golfer(byId[who[i % who.length]], +(q.get('q') || 1)), a = new Animator(g); g.group.position.x = (i - (n - 1) / 2) * gap; g.group.rotation.y = +(q.get('turn') || 0); s.add(g.group); a.play(anims[i % anims.length], { hold: true }); g.blinkAt = 99; for (let k = 0; k < 20; k++) a.update(time / 20); }
+const c = new T.PerspectiveCamera(+(q.get('fov') || 28), innerWidth / innerHeight, 0.05, 60), y = +(q.get('y') || 0.85), d = +(q.get('d') || 6.5); c.position.set(+(q.get('x') || 0), y + 0.35, d); c.lookAt(+(q.get('x') || 0), y, 0);
+r.render(s, c); document.title = 'ready';
+</script>

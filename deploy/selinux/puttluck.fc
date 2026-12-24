@@ -1,0 +1,6 @@
+/usr/local/bin/puttluck                      --  gen_context(system_u:object_r:puttluck_exec_t,s0)
+/etc/puttluck(/.*)?                              gen_context(system_u:object_r:puttluck_etc_t,s0)
+/etc/puttluck/tls(/.*)?                          gen_context(system_u:object_r:puttluck_cert_t,s0)
+/var/lib/puttluck(/.*)?                          gen_context(system_u:object_r:puttluck_var_lib_t,s0)
+/usr/lib/systemd/system/puttluck.*           --  gen_context(system_u:object_r:puttluck_unit_file_t,s0)
+/etc/systemd/system/puttluck.*               --  gen_context(system_u:object_r:puttluck_unit_file_t,s0)

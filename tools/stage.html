@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Stage</title><style>html,body{margin:0;height:100%}canvas{display:block;width:100%;height:100%}</style><canvas id="c"></canvas>
+<!-- Development tool: tools/stage.html?l=garden-3&cam=top&q=low -->
+<script type="module">
+import { Level } from '../web/js/core/level.js';
+import { Stage3D } from '../web/js/render3d/stage.js';
+const q = new URLSearchParams(location.search), id = q.get('l') || 'garden-1', th = id.split('-')[0], w = await (await fetch(`../web/levels/${th}.json`)).json(), def = w.levels.find((l) => l.id === id), L = new Level(def);
+const s = new Stage3D(document.querySelector('#c'), { quality: q.get('q') || 'low' }), who = (q.get('who') || 'birger').split(',').filter((x) => x !== 'none');
+const t0 = performance.now(); await s.load(L, th, who.map((character, i) => ({ character, ball: ['classic', 'smile', 'eye', 'melon', 'swirl', 'planet', 'beach', 'eight'][i % 8], color: ['#ff4d5e', '#2f8fff', '#ffc21f', '#2fc46b'][i % 4] }))); console.warn('load', Math.round(performance.now() - t0));
+const ang = +(q.get('a') || Math.atan2(0, 1)), ball = { x: L.tee.x, y: L.tee.y, z: L.heightAt(L.tee.x, L.tee.y), mode: 'idle' };
+who.forEach((_, i) => { if (!i) { s.address(0, ball, ang); s.play(0, 'address'); } else { s.place(i, 1 + i * 0.9, -0.9, 0); } });
+if (who.length) s.setBalls(who.map((_, i) => (i ? null : ball)), 0); s.aim({ ...ball, angle: ang, power: 0.4, pts: Array.from({ length: 20 }, (_, i) => [ball.x + i * 0.15 * Math.cos(ang), ball.y + i * 0.15 * Math.sin(ang), ball.z]) });
+s.shot(q.get('cam') || 'top', { ball, angle: ang, i: +(q.get('i') || 0), at: { x: L.cols / 2, y: L.rows / 2, z: 0 }, T: 5, d: +(q.get('d') || 0) || undefined });
+const t = +(q.get('t') || 1.3); for (let i = 0; i < 8; i++) s._camera(t / 8); for (let i = 0; i < 6; i++) { for (const g of s.golfers) g.an.update(t / 6); } s.cam.snap = false; s.frame(0.016, t); s.frame(0.016, t); console.warn('tris', s.r.info.render.triangles, 'calls', s.r.info.render.calls); window.S = s; document.title = 'ready';
+</script>

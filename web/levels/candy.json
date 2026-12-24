@@ -1,0 +1,110 @@
+{"id":"candy","name":"Sugar Rush","levels":[
+  {"id": "candy-1", "name": "Gumball Alley", "par": 5, "tip": "Contains sugar, gluten and violence.", 
+    "map": [
+      "7..........8",
+      "............",
+      "............",
+      "............",
+      "6..........5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2.5},
+      {"t":"hole","x":10.8,"y":2.5},
+      {"t":"bumper","x":4,"y":1.6},
+      {"t":"bumper","x":4,"y":3.4},
+      {"t":"bumper","x":5.8,"y":2.5},
+      {"t":"bumper","x":7.6,"y":1.5},
+      {"t":"bumper","x":7.6,"y":3.5},
+      {"t":"coin","x":5.8,"y":0.6},
+      {"t":"coin","x":5.8,"y":4.4}
+    ]
+  },
+  {"id": "candy-2", "name": "Donut Worry", "par": 2, "tip": "Left or right? Both ways are delicious.", 
+    "map": [
+      "  3.....4  ",
+      " 3.......4 ",
+      "3...1 2...4",
+      "....   ....",
+      "....   ....",
+      "2...4 3...1",
+      " 2.......1 ",
+      "  2.....1  "
+    ], 
+    "objs": [
+      {"t":"tee","x":5.5,"y":7,"rot":180},
+      {"t":"hole","x":5.5,"y":1},
+      {"t":"mover","x":1.8,"y":3.5,"w":0.7,"h":0.5,"dx":0,"dy":1.2,"period":3.6,"skin":"cupcake"},
+      {"t":"mover","x":9.2,"y":4.7,"w":0.7,"h":0.5,"dx":0,"dy":-1.2,"period":3.2,"skin":"cupcake"},
+      {"t":"coin","x":1,"y":4},
+      {"t":"coin","x":10,"y":4}
+    ]
+  },
+  {"id": "candy-3", "name": "Candy Cane Lane", "par": 4, "tip": "Zig when it zags. Brush your teeth after.", 
+    "map": [
+      "7............8",
+      "..............",
+      "..............",
+      "6............5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2},
+      {"t":"hole","x":12.9,"y":2},
+      {"t":"wall","x":3.2,"y":0,"x2":3.2,"y2":2},
+      {"t":"wall","x":5.6,"y":4,"x2":5.6,"y2":2},
+      {"t":"wall","x":8,"y":0,"x2":8,"y2":2},
+      {"t":"wall","x":10.4,"y":4,"x2":10.4,"y2":2},
+      {"t":"coin","x":4.3,"y":0.6},
+      {"t":"coin","x":6.5,"y":3.4},
+      {"t":"coin","x":8.7,"y":0.6}
+    ]
+  },
+  {"id": "candy-4", "name": "Stuck on You", "par": 4, "tip": "Bubblegum: fun to chew, hard to putt through.", 
+    "map": [
+      "7..gggg.....8",
+      "...gggg......",
+      ".....gg......",
+      "...gggg..gg..",
+      "6..gggg..gg.5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2.5},
+      {"t":"hole","x":11.8,"y":3.5},
+      {"t":"post","x":7.8,"y":2.5,"r":0.22,"skin":"lollipop"},
+      {"t":"coin","x":5.5,"y":2.5},
+      {"t":"coin","x":10,"y":3.9}
+    ]
+  },
+  {"id": "candy-5", "name": "Jelly Jump", "par": 4, "tip": "Full speed up the ramp. Wobbling is normal.", 
+    "map": [
+      "7....8___7.....8",
+      ".....____.......",
+      "......___.......",
+      "6....5___6.....5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2},
+      {"t":"hole","x":14.4,"y":2},
+      {"t":"ramp","x":5.2,"y":2,"w":1.6,"h":1.6,"rot":0,"up":0.55},
+      {"t":"post","x":11.2,"y":1,"r":0.26,"skin":"gummy"},
+      {"t":"post","x":11.2,"y":3,"r":0.26,"skin":"gummy"},
+      {"t":"coin","x":12.5,"y":2}
+    ]
+  },
+  {"id": "candy-6", "name": "Loop-de-Lollipop", "par": 2, "tip": "Too slow and it comes back to discuss it.", 
+    "map": [
+      "7...    ....8",
+      "....    .....",
+      ".............",
+      "....    .....",
+      "6...    ....5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2.5},
+      {"t":"hole","x":11.6,"y":2.5},
+      {"t":"loop","x":6,"y":2.5,"rot":0},
+      {"t":"post","x":9.6,"y":1.2,"r":0.22,"skin":"lollipop"},
+      {"t":"post","x":9.6,"y":3.8,"r":0.22,"skin":"lollipop"},
+      {"t":"coin","x":10.4,"y":0.7}
+    ]
+  }
+]}

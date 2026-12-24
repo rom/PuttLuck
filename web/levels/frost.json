@@ -1,0 +1,108 @@
+{"id":"frost","name":"Frostbite Fjord","levels":[
+  {"id": "frost-1", "name": "Ice Ice Putty", "par": 3, "tip": "Stop. Collaborate and listen: brakes are not included.", 
+    "map": [
+      "7...8     ",
+      ".....     ",
+      "iiiii     ",
+      "iiiii     ",
+      "iiiiiiii..",
+      "iiiiiiii..",
+      "6iiiiii..5"
+    ], 
+    "objs": [
+      {"t":"tee","x":2.5,"y":0.9,"rot":90},
+      {"t":"hole","x":8.8,"y":5.5},
+      {"t":"post","x":6.2,"y":4.8,"r":0.3,"skin":"snowman"},
+      {"t":"coin","x":1,"y":5.5}
+    ]
+  },
+  {"id": "frost-2", "name": "Do You Want to Putt a Snowman", "par": 3, "tip": "Please do not take the noses. Again.", 
+    "map": [
+      "7..........8",
+      "............",
+      "....iiii....",
+      "............",
+      "6..........5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2.5},
+      {"t":"hole","x":10.8,"y":2.5},
+      {"t":"post","x":3.4,"y":2.5,"r":0.32,"skin":"snowman"},
+      {"t":"post","x":5,"y":1.2,"r":0.3,"skin":"snowman"},
+      {"t":"post","x":5,"y":3.8,"r":0.3,"skin":"snowman"},
+      {"t":"post","x":7,"y":2.5,"r":0.34,"skin":"snowman"},
+      {"t":"post","x":8.7,"y":1.3,"r":0.3,"skin":"snowman"},
+      {"t":"post","x":8.7,"y":3.7,"r":0.3,"skin":"snowman"},
+      {"t":"coin","x":6,"y":0.6},
+      {"t":"coin","x":6,"y":4.4}
+    ]
+  },
+  {"id": "frost-3", "name": "Ski Jump", "par": 3, "tip": "Style points are awarded by the moose. The moose is strict.", 
+    "map": [
+      "7..........____....8",
+      "...........____.....",
+      "6..........____....5"
+    ], 
+    "hgt": [
+      "33<<<000000    00000",
+      "33<<<000000    00000",
+      "33<<<000000    00000"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":1.5},
+      {"t":"hole","x":18,"y":1.5},
+      {"t":"ramp","x":10,"y":1.5,"w":1.6,"h":2.2,"rot":0,"up":0.35},
+      {"t":"coin","x":16.4,"y":1.5}
+    ]
+  },
+  {"id": "frost-4", "name": "Moose Crossing", "par": 3, "tip": "A moose always has the right of way. And the left.", 
+    "map": [
+      "7............8",
+      "..............",
+      "..............",
+      "6............5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2},
+      {"t":"hole","x":12.9,"y":2},
+      {"t":"mover","x":4.2,"y":0.7,"w":0.6,"h":1,"dx":0,"dy":2.6,"period":4.4,"skin":"moose"},
+      {"t":"mover","x":7,"y":3.3,"w":0.6,"h":1,"dx":0,"dy":-2.6,"period":3.8,"skin":"moose"},
+      {"t":"mover","x":9.8,"y":0.7,"w":0.6,"h":1,"dx":0,"dy":2.6,"period":3.4,"skin":"moose"},
+      {"t":"coin","x":5.6,"y":3.5},
+      {"t":"coin","x":8.4,"y":0.5}
+    ]
+  },
+  {"id": "frost-5", "name": "Penguin Merry-Go-Round", "par": 4, "tip": "They have been skating since 1974. Nobody knows how to stop.", 
+    "map": [
+      " 3......4 ",
+      "3iiiiiiii4",
+      "iiiiiiiiii",
+      "iiiiiiiiii",
+      "iiiiiiiiii",
+      "2iiiiiiii1",
+      " 2......1 "
+    ], 
+    "objs": [
+      {"t":"tee","x":1.8,"y":1},
+      {"t":"hole","x":5,"y":3.5},
+      {"t":"orbiter","x":5,"y":3.5,"rad":1.5,"n":5,"r":0.2,"period":9,"skin":"penguin"},
+      {"t":"coin","x":8.6,"y":3.5},
+      {"t":"coin","x":1.4,"y":5}
+    ]
+  },
+  {"id": "frost-6", "name": "Fjord Focus", "par": 2, "tip": "The wind comes from Norway. So do the complaints.", 
+    "map": [
+      "7...8       7...8",
+      ".....iiiiiii.....",
+      ".....iiiiiii.....",
+      ".....iiiiiii.....",
+      "6...5wwwwwww6...5"
+    ], 
+    "objs": [
+      {"t":"tee","x":1,"y":2.5},
+      {"t":"hole","x":15.6,"y":2.5},
+      {"t":"fan","x":8.5,"y":0.6,"rot":90,"len":3.6,"w":3,"force":1.1,"period":5,"skin":"horn"},
+      {"t":"coin","x":8.5,"y":1.4}
+    ]
+  }
+]}
