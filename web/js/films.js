@@ -25,9 +25,9 @@ class Scene {
     for (const w of [...this.waits]) { if ((w.s -= dt) <= 0) { this.waits.splice(this.waits.indexOf(w), 1); w.ok(); } if (this.dead) return; }
   }
   /** Loads a course with golfers standing in a row in front of it. */
-  async set(world, no, who, row = true) {
+  async set(world, no, who, onStep) {
     const W = this.app.worlds.find((w) => w.id === world), def = W.levels[no]; this.level = new Level(def); this.world = world; this.who = who; this.state = 'load';
-    this.cast = who.map((id, i) => ({ character: id, ball: BALL_IDS[i % BALL_IDS.length], color: COLORS[i % 8] })); await this.stage.load(this.level, world, this.cast); if (this.dead) throw STOP; if (row) this.row(); this.state = 'on';
+    this.cast = who.map((id, i) => ({ character: id, ball: BALL_IDS[i % BALL_IDS.length], color: COLORS[i % 8] })); await this.stage.load(this.level, world, this.cast, { onStep }); if (this.dead) throw STOP; this.row(); this.state = 'on';
   }
   row() { const L = this.level, n = this.who.length; this.at = { x: L.cols / 2, y: L.rows + 1.7 }; this.at.z = this.stage.standAt(this.at.x, this.at.y); this.who.forEach((_, i) => { this.stage.show(i, true); this.stage.place(i, this.at.x + (i - (n - 1) / 2) * 1.05, this.at.y + (i % 2 ? 0.25 : 0), 0); this.stage.play(i, 'idle'); }); this.stage.setBalls(this.who.map(() => null), -1); this.stage.aim(null); }
   async attach() { await this.stage.load(this.level, this.world, this.cast); this.row(); this.shown = false; }
@@ -38,7 +38,7 @@ export class Attract extends Scene {
   async story() {
     for (;;) {
       const w = pick(this.app.worlds), who = shuffle(CAST.map((c) => c.id)).slice(0, innerWidth < 700 ? 3 : 4); await this.set(w.id, floor(random() * 6), who); document.body.classList.add('live'); const wide = innerWidth > innerHeight * 1.15, off = wide ? -1.9 : 0;
-      this.stage.shot('group', { at: { x: this.at.x + off, y: this.at.y, z: this.at.z + (wide ? 0.25 : -0.55) }, w: wide ? 9.5 : 4.4, cut: true, restart: true });
+      this.stage.shot('group', { at: { x: this.at.x + off, y: this.at.y, z: this.at.z + (wide ? 0.25 : -0.55) }, w: wide ? 9.5 : 3.6, cut: true, restart: true });
       for (let k = 0; k < 7; k++) { await this.wait(1.4 + random(), false); const i = floor(random() * who.length); this.stage.play(i, random() < 0.7 ? pick(CHEERS[who[i]]) : pick(['wave', 'shrug', 'laugh', 'bow'])); await this.wait(2.2, false); if (this.still) await this.wait(1e9, false); }
       this.stage.shot('orbit', { at: { x: this.level.cols / 2, y: this.level.rows / 2, z: 0 }, d: max(7, this.level.cols * 0.7), up: 4.2, speed: 0.09, restart: true }); await this.wait(8, false);
     }
@@ -51,7 +51,7 @@ export class Intro extends Scene {
   constructor(app, then) { super(app); this.then = then; }
   async run() { try { await this.story(); } catch (e) { if (e !== STOP) { this.app.oops(e); return; } } if (!this.dead) this.then(); }
   async story() {
-    const A = this.app, S = () => this.stage, all = CAST.map((c) => c.id); A.sound.playMusic('garden'); await A.curtain((step) => { void step; return this.set('garden', 2, all); }, { title: t('Putt Luck'), sub: t('Based on a true story. Well, based on a story.') });
+    const A = this.app, S = () => this.stage, all = CAST.map((c) => c.id); A.sound.playMusic('garden'); await A.curtain((step) => this.set('garden', 2, all, step), { title: t('Putt Luck'), sub: t('Based on a true story. Well, based on a story.') });
     A.bars(true); const L = this.level, mid = { x: L.cols / 2, y: L.rows / 2, z: 0 }; this.who.forEach((_, i) => S().show(i, false));
     S().shot('orbit', { at: mid, from: 0.2, d: 10, up: 3.4, look: 0.4, speed: 0.1, cut: true, restart: true }); A.caption(t('Once upon a time there was a quiet little golf course…'), '', 'small'); await this.wait(4.2);
     S().shot('orbit', { at: { x: L.hole.x, y: L.hole.y, z: 0 }, from: 2.4, d: 2.4, up: 1, look: 0.2, speed: 0.12, cut: true, restart: true }); A.caption(t('Then they came.'), '', 'small'); await this.wait(2.6);

@@ -19,6 +19,9 @@ import { $, closeModals, h, modal, navigate, toast, topModal } from './ui.js';
 
 const WORLDS = ['garden', 'pirate', 'candy', 'haunt', 'frost', 'dino', 'space', 'casino'];
 
+/** Loads follow each other, and one that is no longer wanted is left out. */
+function queued(stage) { const load = stage.load.bind(stage); let last = Promise.resolve(), no = 0; stage.load = (...a) => { const my = ++no, p = last.then(() => (my === no ? load(...a) : undefined)); last = p.catch(() => {}); return p; }; }
+
 class App {
   constructor() {
     this.api = api; this.view = $('#view'); this.hud = $('#hud'); this.main = $('#app'); this.film = $('#film'); this.sheetEl = $('#sheet'); this.curtainEl = $('#curtain');
@@ -71,7 +74,7 @@ class App {
     try {
       const c = h('canvas', { 'aria-hidden': 'true' }); this.view.append(c); let s = null;
       if (view === '3d') { try { const m = await import('./render3d/stage.js'); if (!m.hasWebGL()) throw new Error('no WebGL'); s = new m.Stage3D(c, { quality: settings.get().quality }); c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (s === this.stage) { toast(t('The graphics card gave up. Switching to 2D.')); settings.set({ view: '2d' }); this.setView('2d'); } }); } catch (e) { console.warn('3D is not available:', e.message); settings.set({ view: '2d' }); toast(t('3D needs WebGL 2. Showing the 2D view.')); c.remove(); this.switching = false; return void (await this.setView('2d', force)); } } else s = new Stage2D(c);
-      const old = this.stage, oldC = old?.canvas; this.stage = s; if (this.scene?.attach && !(this.scene.state === 'load')) { await this.scene.attach(); } oldC?.remove(); old?.dispose();
+      queued(s); const old = this.stage, oldC = old?.canvas; this.stage = s; if (this.scene?.attach && !(this.scene.state === 'load')) { await this.scene.attach(); } oldC?.remove(); old?.dispose();
     } finally { this.switching = false; }
   }
   async toggleView() { if (this.switching || this.scene?.state === 'load') return; const v = settings.get().view === '3d' ? '2d' : '3d'; settings.set({ view: v }); const p = this.scene; if (p) p.paused = true; this.busy(true); try { await this.setView(v); } finally { if (p) p.paused = false; this.busy(false); p?.tools?.(); } }
@@ -81,7 +84,7 @@ class App {
 
   /** Covers the change of holes. fn(step) does the work. */
   async curtain(fn, { title, sub, id, world }) {
-    const el = this.curtainEl, bar = h('i'), W = this.worlds.find((w) => w.id === world); el.replaceChildren(h('div', { class: 'curtain-card' }, id && W ? h('img', { src: `img/levels/${id}.webp`, alt: '', onError: (e) => e.target.remove() }) : h('div', { class: 'ball-spin' }, '⛳'), h('h2', {}, title), h('p', {}, sub), h('div', { class: 'progress' }, bar), h('p', { class: 'wisdom' }, t(this.wisdom())))); el.hidden = false; requestAnimationFrame(() => el.classList.add('in'));
+    const el = this.curtainEl, bar = h('i'), W = this.worlds.find((w) => w.id === world); el.replaceChildren(h('div', { class: 'curtain-card' }, id && W && !id.startsWith('own-') ? h('img', { src: `img/levels/${id}.webp`, alt: '', onError: (e) => e.target.remove() }) : h('div', { class: 'ball-spin' }, '⛳'), h('h2', {}, title), h('p', {}, sub), h('div', { class: 'progress' }, bar), h('p', { class: 'wisdom' }, t(this.wisdom())))); el.hidden = false; requestAnimationFrame(() => el.classList.add('in'));
     const t0 = performance.now(); await new Promise((r) => setTimeout(r, 260)); try { await fn((k) => { bar.style.transform = `scaleX(${k})`; }); } finally { await new Promise((r) => setTimeout(r, Math.max(0, 900 - (performance.now() - t0)))); el.classList.remove('in'); setTimeout(() => { if (!el.classList.contains('in')) el.hidden = true; }, 450); }
   }
   wisdom() { const W = [N_('Tip: the ball does not know that you are angry with it.'), N_('Tip: hold the fast forward key when the computer is thinking too hard.'), N_('Tip: water is wet. Lava is worse.'), N_('Tip: press V to switch between 2D and 3D at any time.'), N_('Tip: the wheel of luck is perfectly fair. We asked it.'), N_('Tip: zoom with the mouse wheel or two fingers.'), N_('Tip: coins are worth 50 points. Dignity is worth nothing.'), N_('Tip: walls are your friends. Bounce off your friends.'), N_('Tip: a gopher sees its shadow. You see a double bogey.'), N_('Tip: build your own course in the editor and be mean to your friends.')]; return W[(this.tip = ((this.tip ?? Math.floor(Math.random() * W.length)) + 1) % W.length)]; }
@@ -116,7 +119,7 @@ class App {
     const R = p.round, solo = p.n === 1, prizes = p.awards(), list = h('ol', { class: 'places' }), test = !!p.setup.back;
     const again = h('button', { type: 'button', class: 'btn btn-primary', onClick: () => this.play(this.last) }, t('Play again')), home = h('button', { type: 'button', class: 'btn', onClick: () => (test ? p.setup.back() : this.title()) }, test ? t('Back to the editor') : t('To the clubhouse'));
     const pts = h('div', { class: 'points' }, p.players.map((q, i) => (q.cpu ? null : h('div', {}, face(q), h('span', {}, q.name), h('b', {}, p.score(i).toLocaleString())))));
-    this.sheet(h('div', { class: 'sheet result' }, h('h2', {}, solo ? t(R.toPar(0) <= 0 ? N_('Splendid!') : R.toPar(0) < 6 ? N_('Not bad at all!') : N_('What an adventure!')) : t('Final result')), !solo && standings(R), scorecard(R), prizes.length ? h('div', { class: 'awards' }, prizes.map((a) => h('div', {}, h('b', {}, a.icon), h('span', {}, h('strong', {}, t(a.name)), p.players[a.i].name)))) : null, h('h3', {}, t('Points'), ' ', h('small', {}, `${p.diff.icon} ×${p.diff.score}`)), pts, list, h('div', { class: 'row' }, again, home, !test && h('button', { type: 'button', class: 'btn', onClick: () => this.goto('scores') }, t('Top 10')))));
+    this.sheet(h('div', { class: 'sheet result' }, h('h2', {}, solo ? t(R.toPar(0) <= 0 ? N_('Splendid!') : R.toPar(0) < 6 ? N_('Not bad at all!') : N_('What an adventure!')) : t('Final result')), !solo && standings(R), scorecard(R), prizes.length ? h('div', { class: 'awards' }, prizes.map((a) => h('div', {}, h('b', {}, a.icon), h('span', {}, h('strong', {}, t(a.name)), p.players[a.i].name)))) : null, !test && p.players.some((q) => !q.cpu) && [h('h3', {}, t('Points'), ' ', h('small', {}, `${p.diff.icon} ×${p.diff.score}`)), pts, list], h('div', { class: 'row' }, again, home, !test && h('button', { type: 'button', class: 'btn', onClick: () => this.goto('scores') }, t('Top 10')))));
     if (!p.online) return; list.replaceChildren(h('li', { class: 'muted' }, t('Asking the clubhouse…'))); const places = await p.submit().catch(() => null); if (this.scene !== p) return;
     if (!places) { list.replaceChildren(h('li', { class: 'muted' }, t('The clubhouse did not answer. The score only counts in your heart.'))); return; }
     const top = places.filter((x) => x.rank > 0 && x.rank <= (this.info.topN || 10)); list.replaceChildren(...(top.length ? top.map((x) => h('li', {}, `🏆 ${t('{name} is number {n} on the top list!', { name: p.players[x.player].name, n: x.rank })}`)) : [h('li', { class: 'muted' }, t('Not on the top list this time. The gnome believes in you.'))])); if (top.length) { this.sound.sfx('levelup'); this.stage.celebrate(true); }

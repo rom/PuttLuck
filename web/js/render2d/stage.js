@@ -114,7 +114,7 @@ export class Stage2D {
     const S = SCENERY[this.themeId] || SCENERY.garden, r = rnd(hash(`${this.level.def.name}${this.themeId}`) + 5), W = this.U, H = this.V, out = [], add = (k, u, v, s) => out.push({ k, u, v, s }), away = (u, v) => hypot(max(0, -u, u - W), max(0, -v, v - H));
     const top = this.y0 / KY, bot = (this.y0 + this.sh) / KY, L = this.x0, R = L + this.sw, busy = []; const free = (u, v, q) => { if (busy.some((b) => hypot(b[0] - u, b[1] - v) < b[2] + q)) return false; busy.push([u, v, q]); return true; };
     if (top < -2.6) { const u = W * (0.3 + r() * 0.45); add(S.big, u, max(top + 1.6, -2.3), S.big === 'chest' ? 1.6 : S.big === 'slot' ? 1.5 : 0.85); busy.push([u, -3, 2.6]); }
-    const scatter = (set, n, near, rad, s0, s1) => { for (let i = 0, k = 0; i < n * 12 && k < n; i++) { const u = L + r() * (R - L), v = top + r() * (bot - top), d = away(u, v); if (d < near || (v > H && d < near + 0.5) || !free(u, v, rad)) continue; add(set[floor(r() * set.length)], u, v, s0 + r() * (s1 - s0)); k++; } }, area = (R - L) * (bot - top) - W * H;
+    for (const k of [-6, -3, 0, 3, 6]) free(W / 2 + k, H + 2.2, 1.45); const scatter = (set, n, near, rad, s0, s1) => { for (let i = 0, k = 0; i < n * 12 && k < n; i++) { const u = L + r() * (R - L), v = top + r() * (bot - top), d = away(u, v); if (d < near || (v > H && d < near + 0.5) || !free(u, v, rad)) continue; add(set[floor(r() * set.length)], u, v, s0 + r() * (s1 - s0)); k++; } }, area = (R - L) * (bot - top) - W * H;
     scatter(S.small, 5, 0.75, 0.5, 0.85, 1); scatter(S.tall, area * 0.06, 1.7, 0.85, 0.6, 0.95); scatter(S.low, area * 0.09, 0.9, 0.55, 0.5, 0.95);
     for (const o of this.level.objs) if (o.t === 'deco') { const [u, v] = this.uv(o.x, o.y); if (sheet.map[o.k]) add(o.k, u, v, o.s); }
     out.sort((a, b) => a.v - b.v); for (const o of out) { this._shadow(x, o.u, o.v * KY - GROUND * KZ, 0.42 * o.s * (sheet.map[o.k]?.[2] || 80) / 100); this._spr(x, o.k, o.u, o.v * KY - GROUND * KZ, o.s); }
@@ -231,7 +231,7 @@ export class Stage2D {
   play(i, name, args = {}) { const g = this.golfers[i]; if (g) { g.anim = name; g.args = args || {}; g.t = 0; } }
   walk(i, x, y, yaw, h, speed = 2.6) { const g = this.golfers[i], d = hypot(x - g.at.x, y - g.at.y); if (d < 0.05) { this.place(i, x, y, yaw, h); return Promise.resolve(); } this.play(i, 'walk'); return new Promise((ok) => { g.walk = { x0: g.at.x, y0: g.at.y, x, y, yaw, h, t: 0, T: min(d / speed, 2.2), ok }; }); }
   show(i, on) { const g = this.golfers[i]; if (g) g.on = on; }
-  headOf(i) { const g = this.golfers[i]; return g ? this.project(g.at.x, g.at.y, g.at.h + 1.75) : null; }
+  headOf(i) { const g = this.golfers[i]; return g ? this.project(g.at.x, g.at.y, g.at.h + 2.3) : null; }
   aim(a) { this.a = a; }
   setBalls(list, active, ghost) { this.active = active; this.golfers.forEach((g, i) => { const b = list[i], was = g.ball; g.ball = b && b.mode !== 'out' && b.mode !== 'holed' && !(b.mode === 'path' && b.path?.kind === 'cannon') ? b : null; g.ghost = !!ghost && i !== active; if (b && was === b && g.lx !== undefined) g.roll += hypot(b.x - g.lx, b.y - g.ly) / BALL_R; if (b) { const d = hypot(b.x - (g.lx ?? b.x), b.y - (g.ly ?? b.y)); if (d > 1e-4) g.ra = this._dir(Math.atan2(b.y - g.ly, b.x - g.lx)); if (g.ball && d > 0.035) this._part(b.x, b.y, b.z + 0.1, { n: 1, v: 0, up: 0, c: ['#ffffff'], s: 0.05, life: 0.3, a: 0.5 }); g.lx = b.x; g.ly = b.y; } }); }
 
@@ -287,7 +287,7 @@ export class Stage2D {
       case 'cup': on(L.hole.x, L.hole.y, L.heightAt(L.hole.x, L.hole.y) ?? 0, min(2.4, 200 / this.S)); break;
       case 'fly': { const q = smooth(c.t / (a.T || 5)); on(L.hole.x + (L.tee.x - L.hole.x) * q, L.hole.y + (L.tee.y - L.hole.y) * q, 0.3, 1.9 - 0.3 * sin(q * PI)); k = 9; break; }
       case 'orbit': if (a.at) on(a.at.x, a.at.y, a.at.z || 0, 1.5 + sin(c.t * 0.3) * 0.15); break;
-      case 'group': on(a.at.x, a.at.y, a.at.z + 0.6, max(1, min(2.2, this.w / this.S / ((a.w || 4) * 1.2)))); break;
+      case 'group': on(a.at.x, a.at.y, a.at.z + 1.15, max(1, min(1.6, this.w / this.S / ((a.w || 4) * 1.2)))); break;
       default: z = max(1, c.zoom); u += c.px; v += c.py;
     }
     const s = this.S * z, hw = this.w / 2 / s, hh = this.h / 2 / s; u = min(this.x0 + this.sw - hw, max(this.x0 + hw, u)); v = min(this.y0 + this.sh - hh, max(this.y0 + hh, v));

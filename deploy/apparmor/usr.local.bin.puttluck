@@ -45,7 +45,7 @@ profile puttluck /usr/local/bin/puttluck flags=(enforce) {
   /etc/puttluck/ r,
   /etc/puttluck/** r,
 
-  # state: scores.json, profiles.json (atomic writes: temp file + rename)
+  # state: scores.json, courses.json (atomic writes: temp file + rename)
   owner /var/lib/puttluck/ rw,
   owner /var/lib/puttluck/** rwk,
   # ACME http-01 challenges, written by certbot (root) into the webroot

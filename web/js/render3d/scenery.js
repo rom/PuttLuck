@@ -56,14 +56,14 @@ export function buildScenery(level, th, { quality = 2, seed = 1, holes = null } 
   /* the ground: flat near the course, then hills */
   const soft = { garden: 1, pirate: 0.35, candy: 1.2, haunt: 1, frost: 1.1, dino: 0.9, space: 0.8, casino: 0 }[th.id] ?? 1;
   const nz = (x, z) => sin(x * 0.19 + seed) * cos(z * 0.23 + seed * 2) * 0.6 + sin(x * 0.43 + 2) * sin(z * 0.37 + 1) * 0.25;
-  const hill = (x, z) => { const d = away(x, z), k = min(1, max(0, (d - 2.5) / 16)); let h = GROUND + soft * (k * k * 4.2 * (0.55 + nz(x, z)) + (d > 1.2 ? (nz(x * 3, z * 3) * 0.12 * min(1, d - 1.2)) : 0)); if (th.sea) h = GROUND + (d > 1.5 ? nz(x * 2.2, z * 2.2) * 0.16 * min(1, (d - 1.5) / 2) : 0) - max(0, d - 6.5 - nz(x, z) * 2.5) * 0.16; return h; };
+  const hill = (x, z) => { const d = away(x, z), lane = 1 - min(1, max(0, (z - cz - rz) / 4)) * (1 - min(1, abs(x - cx) / 10)), k = min(1, max(0, (d - 2.5) / 16)) * lane; let h = GROUND + soft * (k * k * 4.2 * (0.55 + nz(x, z)) + (d > 1.2 ? (nz(x * 3, z * 3) * 0.12 * min(1, d - 1.2)) : 0)); if (th.sea) h = GROUND + (d > 1.5 ? nz(x * 2.2, z * 2.2) * 0.16 * min(1, (d - 1.5) / 2) : 0) - max(0, d - 6.5 - nz(x, z) * 2.5) * 0.16; return h; };
   { const rings = 44, seg = 96, p = [], ix = []; for (let j = 0; j <= rings; j++) { const q = (j / rings) ** 2.1 * 78; for (let i = 0; i <= seg; i++) { const a = (i / seg) * TAU, x = cx + cos(a) * (rx * min(1, j / 6) + q), z = cz + sin(a) * (rz * min(1, j / 6) + q); p.push(x, hill(x, z), z); } }
     for (let j = 0; j < rings; j++) for (let i = 0; i < seg; i++) { const a = j * (seg + 1) + i, b = a + seg + 1; ix.push(a, a + 1, b, b, a + 1, b + 1); }
     const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(p, 3)); geo.setIndex(ix); geo.computeVertexNormals();
     const kind = { grass: 'grass', sand: 'beach', frosting: 'frosting', snow: 'snow', dirt: 'dirt', moon: 'moon', carpet: 'carpet' }[th.ground]; const m = new T.Mesh(geo, surface(kind, { a: th.g1, b: th.g2, accent: th.accent, holes, side: T.DoubleSide })); m.receiveShadow = true; g.add(m); }
   if (th.sea) { const s = put(g, new T.CircleGeometry(150, 64).rotateX(-PI / 2), surface('sea', { a: th.sea }), cx, GROUND - 0.32, cz); s.castShadow = false; }
 
-  const spots = [], free = (x, z, rad) => { for (const s of spots) if (hypot(s[0] - x, s[1] - z) < s[2] + rad) return false; spots.push([x, z, rad]); return true; };
+  const front = cz + rz, spots = [-6, -3, 0, 3, 6].flatMap((x) => [[cx + x, front + 2, 2.2], [cx + x, front + 5, 2.2], [cx + x, front + 8, 2.2]]), free = (x, z, rad) => { for (const s of spots) if (hypot(s[0] - x, s[1] - z) < s[2] + rad) return false; spots.push([x, z, rad]); return true; };
   /* the big thing stands behind the course */
   S.big.forEach(([k, s], i) => { const m = model(k, { scale: s }), side = r() < 0.5 ? -1 : 1, x = cx + side * rx * (0.35 + r() * 0.3) + i * 4, z = -4.6 - (k === 'longneck' ? 2.2 : 0) - (k === 'mansion' ? 0.6 : 0); m.position.set(x, hill(x, z) - 0.05, z); m.rotation.y = (k === 'longneck' ? 0.9 : k === 'chest' ? 0.3 : 0.25) * -side; g.add(m); free(x, z, 3.4); if (k === 'longneck') ups.push((t) => { m.rotation.z = sin(t * 0.7) * 0.012; }); });
 

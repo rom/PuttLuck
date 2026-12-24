@@ -43,7 +43,7 @@ export function defaults() {
   return {
     lang: '', // en | sv | '' = as the browser
     keys: Object.fromEntries(ACTIONS.map((a) => [a.id, [...a.keys]])),
-    theme: 'clubhouse', accent: '', textSize: 1, reduceMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    theme: 'clubhouse', accent: '', textSize: 1, reduceMotion: !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches,
     view: '3d', quality: 'auto', camera: 'follow', guide: true, swing: 'set', drag: 'pull', aimSpeed: 1, films: true, bubbles: true, vibrate: true,
     music: 0.5, sfx: 0.85, voices: true, muted: false,
     seenIntro: false, lastSetup: null, courses: [], secrets: {}, author: '', ...base,

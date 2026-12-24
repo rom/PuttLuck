@@ -8,7 +8,7 @@
 #   * read its configuration (puttluck_etc_t) and TLS files
 #     (puttluck_cert_t)
 #   * manage its state directory (puttluck_var_lib_t: scores,
-#     profiles, ACME webroot)
+#     courses, ACME webroot)
 # It may not execute anything (only its own entrypoint, by systemd), make
 # outbound connections, read home directories or other services' data.
 policy_module(puttluck, 1.0.0)

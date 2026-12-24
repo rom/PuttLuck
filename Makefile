@@ -4,7 +4,7 @@ GOFLAGS ?= -trimpath
 LDFLAGS := -s -w -X main.version=$(VERSION)
 BIN := bin/puttluck
 
-.PHONY: all build test test-go test-js selfplay vet fmt run dev clean install selinux release
+.PHONY: all build test test-go test-js test-browser vet fmt run dev clean install selinux release
 
 all: vet test build
 
@@ -16,19 +16,19 @@ test: test-go test-js
 test-go:
 	go test ./...
 
-# client tests (physics, rules, catalogue); needs Node.js 18 or later
+# client tests (levels, physics, rules, texts); needs Node.js 18 or later
 test-js:
 	@if command -v node >/dev/null; then node --test web/test/*.test.mjs; else echo "node not found: skipping the client tests"; fi
 
-# the computer playing itself: make selfplay RULES=snooker A=hard B=normal N=3
-selfplay:
-	node web/test/selfplay.mjs $(or $(RULES),8ball) $(or $(A),normal) $(or $(B),normal) $(or $(N),3)
+# plays a running server in a real browser; needs Playwright, see docs/DESIGN.md
+test-browser:
+	node web/test/browser.mjs $(or $(URL),http://127.0.0.1:8098)
 
 vet:
 	go vet ./...
 
 fmt:
-	gofmt -s -w cmd internal web
+	gofmt -s -w cmd internal web/embed.go
 
 # run with the embedded client
 run: build

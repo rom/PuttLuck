@@ -10,7 +10,7 @@
 # default: no_new_privs, Landlock, seccomp, no capabilities). Each layer still
 # holds if the other one is switched off or bypassed.
 [Unit]
-Description=PuttLuck - pool and snooker (web game server)
+Description=Putt Luck - crazy mini golf (web game server)
 Documentation=file:///usr/local/share/doc/puttluck/USAGE.md file:///usr/local/share/doc/puttluck/SECURITY.md
 After=network-online.target
 Wants=network-online.target

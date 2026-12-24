@@ -28,7 +28,11 @@ export const lang = () => current;
 export const locale = () => (current === 'sv' ? 'sv-SE' : 'en-GB');
 export const onLang = (fn) => listeners.push(fn);
 
+/** Texts that read differently for one thing than for several. */
+const ONE = { '{n} strokes': N_('{n} stroke'), '{n} holes': N_('{n} hole') };
+
 export function t(text, params) {
+  if (params?.n === 1 && Object.hasOwn(ONE, text)) text = ONE[text];
   const s = TEXTS[current]?.[text] ?? text;
   return params ? s.replace(/\{(\w+)\}/g, (m, k) => params[k] ?? m) : s;
 }

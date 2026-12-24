@@ -3,7 +3,7 @@
 #
 # Usage: sudo scripts/uninstall.sh [--purge] [-n]
 #   --purge       also delete the configuration and TLS files
-#                 (/etc/puttluck), the data with scores and profiles
+#                 (/etc/puttluck), the data with scores and shared courses
 #                 (/var/lib/puttluck), the Let's Encrypt deploy hook
 #                 and the system user. Without it they are kept.
 #   -n, --dry-run print what would be done
@@ -56,5 +56,5 @@ if [ "$purge" -eq 1 ]; then
   echo "A Let's Encrypt certificate, if any, remains in /etc/letsencrypt (certbot delete --cert-name DOMAIN)."
 else
   echo "PuttLuck removed. Kept: /etc/puttluck (configuration, TLS) and"
-  echo "/var/lib/puttluck (scores, profiles), and the user puttluck. Use --purge to delete them."
+  echo "/var/lib/puttluck (scores, courses), and the user puttluck. Use --purge to delete them."
 fi
